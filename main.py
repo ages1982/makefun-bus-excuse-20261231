@@ -11,13 +11,13 @@ EXCUSE = (
 
 def main() -> None:
     print(EXCUSE)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        try:
-            with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-                fh.write(EXCUSE + "\n")
-        except OSError:
-            pass
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    try:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+            fh.write(EXCUSE + "\n")
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
