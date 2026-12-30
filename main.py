@@ -14,7 +14,7 @@ def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
         try:
-            with open(os.path.join(output_dir, "output.txt"), "w", encoding="utf-8") as fh:
+            with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as fh:
                 fh.write(EXCUSE + "\n")
         except OSError:
             pass
